@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: linear-gradient(to bottom, #363636, #000);
+    color:white;
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:100vh;
+    position:relative;
+    padding:5%;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    z-index:2;
+}
+
+.small-text{
+    letter-spacing:5px;
+    font-size:1.2rem;
+    opacity:0;
+    animation:fadeIn 1.5s forwards;
+}
+
+.big-text{
+    font-family:'Anton', sans-serif;
+    font-size:14vw;
+    line-height:0.9;
+    opacity:0;
+    animation:fadeInUp 1.5s forwards;
+}
+
+.description{
+    margin-top:20px;
+    max-width:400px;
+    opacity:0.7;
+}
+
+.hero-image{
+    position:absolute;
+    right:8%;
+    bottom:0;
+}
+
+.person{
+    height:85vh;
+    opacity:0;
+    animation:fadeIn 2s forwards 0.5s;
+}
+
+/* ================= TABLA ================= */
+
+.section{
+    padding:8% 5%;
+    text-align:center;
+}
+
+.huge-title{
+    font-family:'Anton', sans-serif;
+    font-size:9vw;
+    letter-spacing:2px;
+    margin-bottom:60px;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:25px;
+    max-width:900px;
+    margin:auto;
+}
+
+.btn{
+    padding:14px 20px;
+    border:2px solid rgba(255,255,255,0.7);
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:1px;
+    transition:0.3s ease;
+    text-decoration:none;
+    color:white;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+    transform:scale(1.05);
+}
+
+/* ================= IMAGEN CAMARA ================= */
+
+.toc{
+    position:relative;
+}
+
+.corner-img{
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:400px;
+    opacity:0.4;
+    z-index:-1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* TABLET */
+@media(max-width:900px){
+
+    .menu{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .big-text{
+        font-size:18vw;
+    }
+
+    .person{
+        height:70vh;
+    }
+}
+
+/* CELULAR */
+@media(max-width:600px){
+
+    /* HERO en columna */
+    .hero{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+        height:auto;
+        padding-top:80px;
+    }
+
+    .hero-image{
+        position:relative;
+        right:auto;
+        bottom:auto;
+        margin-top:30px;
+    }
+
+    .person{
+        height:55vh;
+    }
+
+    .big-text{
+        font-size:16vw;
+    }
+
+    .huge-title{
+        font-size:12vw;
+    }
+
+    .menu{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .corner-img{
+        height:200px;
+        opacity:0.25;
+    }
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes fadeIn{
+    to{ opacity:1; }
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
